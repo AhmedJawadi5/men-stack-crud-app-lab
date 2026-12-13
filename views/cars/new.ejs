@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Add a Car</title>
+
+        <link rel="stylesheet" href="/style.css">
+    </head>
+
+    <body>
+        <%- include("../partials/nav.ejs"); %>
+
+        <h1> Add a Car </h1>
+        <form action="/cars" method="post">
+
+            <label for="name"> Car name: </label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="brand"> Brand: </label>
+            <input type="text" id="brand" name="brand" required>
+
+            <label for="year"> Year: </label>
+            <input type="number" id="year" name="year" min="1900">
+
+            <label for="image"> Image URL: </label>
+            <input type="url" id="image" name="image" required>
+
+            <div>
+                <input type="checkbox" id="is-electric" name="isElectric">
+                <label for="is-electric"> Electric car? </label>
+            </div>
+
+            <button type="submit"> Add Car </button>
+        </form>
+    </body>
+
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title><%= car.name %></title>
+
+        <link rel="stylesheet" href="/style.css">
+    </head>
+
+    <body>
+        <%- include("../partials/nav.ejs"); %>
+
+        <h1> <%= car.name %> </h1>
+        <img src="<%= car.image %>" alt="<%= car.name %>" class="car-photo">
+
+        <p> Brand: <%= car.brand %> </p>
+        <p> Year: <%= car.year %> </p>
+
+        <% if (car.isElectric) { %>
+            <p> This car is electric! </p>
+        <% } else { %>
+            <p> This car is not electric. </p>
+        <% } %>
+
+        <a href="/cars/<%= car._id %>/edit"> Edit Car </a>
+
+        <form action="/cars/<%= car._id %>?_method=DELETE" method="POST">
+            <button type="submit" class="delete-button"> Delete Car </button>
+        </form>
+
+        <a href="/cars"> Back to All Cars </a>
+    </body>
+
+</html>
